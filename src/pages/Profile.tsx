@@ -9,7 +9,7 @@ const Profile = () => {
         ? user.image
         : `${APP_ENV.API_BASE_URL}/images/${user.image}`;
 
-    const finalImage = user.image ? imageUrl : "https://via.placeholder.com/150";
+    const finalImage = user.image ? imageUrl : "images (8).png";
 
     return (
         <div className="min-h-screen bg-gray-100 py-10 px-4">
@@ -21,7 +21,7 @@ const Profile = () => {
                             src={finalImage}
                             alt={user.fullName}
                             onError={(e) => {
-                                (e.target as HTMLImageElement).src = "https://via.placeholder.com/150";
+                                (e.target as HTMLImageElement).src = "images (8).png";
                             }}
                         />
                     </div>

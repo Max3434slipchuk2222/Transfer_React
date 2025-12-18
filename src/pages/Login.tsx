@@ -13,7 +13,6 @@ const LoginSchema = yup.object({
 const LoginPage = () => {
     const { login, googleLogin } = useAuth();
     const navigate = useNavigate();
-
     const handleGoogleSuccess = async (response: CredentialResponse) => {
         if (response.credential) {
             await googleLogin(response.credential);

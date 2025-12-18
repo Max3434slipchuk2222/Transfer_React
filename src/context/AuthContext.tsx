@@ -5,6 +5,10 @@ import type {IUser} from "../Interfaces/IUser.ts";
 import type {IAuthContext} from "../Interfaces/IAuthContext.ts";
 import type {ILoginModel} from "../Interfaces/ILoginModel.ts";
 import type {IRegisterModel} from "../Interfaces/IRegisterModel.ts";
+import {jwtDecode} from "jwt-decode";
+import type {UserTokenInfo} from "../Interfaces/IUserTokenInfo.ts";
+import {loginSuccess} from "../services/authSlice.ts";
+import {useAppDispatch} from "../store";
 
 const AuthContext = createContext<IAuthContext | null>(null);
 
@@ -12,6 +16,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<IUser | null>(null);
     const [isAuth, setIsAuth] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(true);
+    const appDispatch = useAppDispatch();
 
 
     const loadUser = async () => {
@@ -41,6 +46,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 token: googleToken
             });
             const { token } = result.data;
+            appDispatch(loginSuccess(token));
             localStorage.setItem("token", token);
             await loadUser();
         }
@@ -53,6 +59,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         try {
             const result = await axios.post(`${APP_ENV.API_BASE_URL}/api/account/login`, model);
             const { token } = result.data;
+            appDispatch(loginSuccess(token));
+            const decode = jwtDecode<UserTokenInfo>(token);
+            console.log("Decode token: ", decode);
+            console.log("Registered:", result.data.token)
             localStorage.setItem("token", token);
             await loadUser();
         } catch (error) {
@@ -62,7 +72,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const register = async (model: IRegisterModel) => {
         try {
             const formData = new FormData();
-
 
             formData.append('firstName', model.firstName);
             formData.append('lastName', model.lastName);
@@ -87,6 +96,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
             const { token } = result.data;
             localStorage.setItem("token", token);
+            appDispatch(loginSuccess(token));
             await loadUser();
         } catch (error) {
             console.error("Registration error:", error);

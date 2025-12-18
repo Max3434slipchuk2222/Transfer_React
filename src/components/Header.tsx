@@ -1,27 +1,58 @@
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../store";
+import { logout } from "../services/authSlice";
+import APP_ENV from "../env";
+
 export default function Header() {
-    const { isAuth, user } = useAuth()
+    const user = useAppSelector(redux => redux.auth.user);
+    const appDispatch = useAppDispatch();
+    const navigate = useNavigate();
+
+    const onLogout = () => {
+        appDispatch(logout());
+        navigate("/");
+    };
+
+    const baseUrl = APP_ENV.API_BASE_URL;
+
+    const isAdmin = user?.roles?.includes("Admin");
+
     return (
         <header className="p-4 bg-blue-600 text-white">
             <nav className="flex gap-4 items-baseline">
                 <Link to="/" className="hover:underline">Home</Link>
                 <Link to="/city" className="hover:underline">City</Link>
-                {isAuth && user ? (
-                    <div className="flex float-end">
-                        <Link to="/profile" className="flex items-center gap-2">
-                            <span className="text-sm font-medium">{user.fullName}</span>
-                            {user.image && (
-                                <img
-                                    src={user.image.startsWith('http') ? user.image : `http://localhost:5254/images/${user.image}`}
-                                    alt="Avatar"
-                                    className="h-8 w-8 rounded-full object-cover border-2 border-white"
-                                />
-                            )}
+                {user != null ? (
+                    <div className="flex items-center gap-4">
+
+                        {isAdmin && (
+                            <Link to="/admin" className="hover:underline">
+                                AdminPanel
+                            </Link>
+                        )}
+
+                        <Link to="/profile" className="flex items-center gap-2 hover:opacity-80">
+                            <span className="hidden md:block">{user.name || user.email}</span>
+                            <img
+                                src={user.image ? (user.image.startsWith('http') ? user.image : `${baseUrl}/images/${user.image}`) : "images (8).png"}
+                                alt="avatar"
+                                className="h-8 w-8 rounded-full object-cover border-2 border-white"
+                                onError={(e) => {
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = "images (8).png";
+                                }}
+                            />
                         </Link>
+                        <span
+                            onClick={onLogout}
+                            className="px-6 py-2 cursor-pointer bg-red-500 hover:bg-red-600 rounded text-sm transition-colors"
+                        >
+                            Вийти
+                        </span>
                     </div>
                 ) : (
-                    <div className="flex gap-2">
+                    /* Блок для гостей */
+                    <div className="flex gap-2 ml-auto">
                         <Link to="/login" className="hover:underline">
                             Login
                         </Link>
