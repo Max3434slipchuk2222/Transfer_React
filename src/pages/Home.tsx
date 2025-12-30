@@ -25,7 +25,7 @@ const Home = () => {
                 data?.map((item, index:number) => (
                     <div
                         key={index}
-                        className="max-w-sm bg-white rounded-xl shadow-md overflow-hidden border border-gray-200"
+                        className="max-w-sm bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 flex flex-col transition-colors duration-200"
                     >
                         <img
                             src={`${APP_ENV.API_BASE_URL}/images/${item.image}`}
@@ -39,7 +39,7 @@ const Home = () => {
                           {item.slug}
                         </span>
 
-                            <h3 className="mt-4 text-2xl font-semibold text-gray-900">
+                            <h3 className="mt-4 text-2xl font-semibold text-gray-900 ">
                                 {item.name}
                             </h3>
 

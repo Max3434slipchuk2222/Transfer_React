@@ -4,13 +4,13 @@ import type {ICity} from "../Interfaces/ICity.ts";
 import {useState} from "react";
 import Modal from "../Modals/City"
 import APP_ENV from "../env";
-import { Link } from "react-router-dom";
+
 
 const City = () => {
+
     const api = `${APP_ENV.API_BASE_URL}/api`;
     const [selected, setSelected] = useState<ICity | null>(null);
     const [isOpen, setIsOpen] = useState(false);
-
     function openModal(item: ICity){
         setSelected(item);
         setIsOpen(true);
@@ -35,19 +35,13 @@ const City = () => {
 
     return (
         <div className={"text-center"}>
-            <Link
-                to="/city/create"
-                className="inline-block w-auto text-center min-w-[200px] px-6 py-4 text-white transition-all bg-green-600 dark:bg-white dark:text-green-700 rounded-md shadow-xl sm:w-auto hover:bg-green-900 hover:text-white shadow-neutral-300 dark:shadow-neutral-700 hover:shadow-2xl hover:shadow-neutral-400 hover:-tranneutral-y-px"
-            >
-                Add City
-            </Link>
             <div className={"w-full p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"}>
 
                 {
                     data?.map((item, index:number) => (
                         <div
                             key={index}
-                            className="max-full bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 flex flex-col"
+                            className="max-full bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 flex flex-col transition-colors duration-200"
                         >
                             <img
                                 src={`${APP_ENV.API_BASE_URL}/images/${item.image}`}
@@ -65,7 +59,7 @@ const City = () => {
                                     {item.name}
                                 </h3>
 
-                                <p className="mt-1 text-gray-600 text-sm ">
+                                <p className="mt-1 text-gray-600-100 text-sm ">
                                     {item.country}
                                 </p>
                                 <button

@@ -51,11 +51,18 @@ const LoginPage = () => {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Пароль</label>
+                                <div className="flex justify-between items-center">
+                                    <label className="block text-sm font-medium text-gray-700">Пароль</label>
+                                </div>
                                 <Field name="password" type="password" className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+                                <Link
+                                    to="/forgot-password"
+                                    className="text-sm text-blue-600 hover:text-blue-500 hover:underline"
+                                >
+                                    Забули пароль?
+                                </Link>
                                 <ErrorMessage name="password" component="div" className="text-red-500 text-xs mt-1" />
                             </div>
-
                             <button
                                 type="submit"
                                 disabled={isSubmitting}

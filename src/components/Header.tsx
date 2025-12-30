@@ -22,6 +22,7 @@ export default function Header() {
             <nav className="flex gap-4 items-baseline">
                 <Link to="/" className="hover:underline">Home</Link>
                 <Link to="/city" className="hover:underline">City</Link>
+                <Link to="/users/search" className="hover:underline">Users</Link>
                 {user != null ? (
                     <div className="flex items-center gap-4">
 
@@ -51,7 +52,6 @@ export default function Header() {
                         </span>
                     </div>
                 ) : (
-                    /* Блок для гостей */
                     <div className="flex gap-2 ml-auto">
                         <Link to="/login" className="hover:underline">
                             Login

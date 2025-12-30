@@ -26,6 +26,12 @@ import SignIn from "./admin/pages/AuthPages/SignIn.tsx";
 import SignUp from "./admin/pages/AuthPages/SignUp.tsx";
 import NotFound from "./admin/pages/OtherPage/NotFound.tsx";
 import AdminRoute from "./components/AdminRoute.tsx";
+import SearchUsersPage from "./pages/SearchUsers.tsx";
+import CityAdminPage from "./admin/pages/LocationPage/CityAdmin.tsx"
+import CountryAdminPage from "./admin/pages/LocationPage/CountryAdmin.tsx"
+import CreateCountry from "./Modals/CreateCountry/CountryForm.tsx";
+import ForgotPassword from "./pages/ForgotPassword.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 
 const MainLayout = () => {
     return (
@@ -50,15 +56,22 @@ export default function App() {
                 <Route path={"/"} element={<MainLayout/>}>
                     <Route index element={<HomePage/>}/>
                     <Route path="city" element={<CityPage /> }/>,
-                    <Route path="city/create" element={<CreateCity/> }/>
                     <Route path="login" element={<LoginPage/> }/>
                     <Route path="register" element={<RegisterPage/> }/>
                     <Route path="profile" element={<ProfilePage/> }/>
+                    <Route path="users/search" element={<SearchUsersPage/>}/>
+                    <Route path="forgot-password" element={<ForgotPassword/>}/>
+                    <Route path="reset-password" element={<ResetPassword/>}/>
                 </Route>
                 <Route element={<AdminRoute />}>
                     <Route path={"/admin"} element={<AppLayout />}>
                         <Route index element={<HomeAdmin />} />
-
+                        <Route path="location">
+                            <Route path="countries" element={<CountryAdminPage />} />
+                            <Route path="cities" element={<CityAdminPage />} />
+                            <Route path="cities/create" element={<CreateCity />} />
+                            <Route path="countries/create" element={<CreateCountry />} />
+                        </Route>
                         {/* Others Page */}
                         <Route path="profile" element={<UserProfiles />} />
                         <Route path="calendar" element={<Calendar />} />
@@ -84,10 +97,8 @@ export default function App() {
                     </Route>
                     <Route path="/signin" element={<SignIn />} />
                     <Route path="/signup" element={<SignUp />} />
-
-                    {/* Fallback Route */}
-                    <Route path="*" element={<NotFound />} />
                 </Route>
+                    <Route path="*" element={<NotFound />} />
             </Routes>
         </BrowserRouter>
     );

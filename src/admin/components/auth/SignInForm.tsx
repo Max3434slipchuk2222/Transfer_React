@@ -74,15 +74,16 @@ export default function SignInForm() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-bold text-gray-700 dark:text-gray-300">
-                                        Пароль
-                                    </label>
-                                    <Field
-                                        name="password"
-                                        type="password"
-                                        className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500
-                                                   transition-colors dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400"
-                                    />
+                                    <div className="flex justify-between items-center">
+                                        <label className="block text-sm font-medium text-gray-700">Пароль</label>
+                                    </div>
+                                    <Field name="password" type="password" className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+                                    <Link
+                                        to="/forgot-password"
+                                        className="text-sm text-blue-600 hover:text-blue-500 hover:underline"
+                                    >
+                                        Забули пароль?
+                                    </Link>
                                     <ErrorMessage name="password" component="div" className="text-red-500 text-xs mt-1" />
                                 </div>
 

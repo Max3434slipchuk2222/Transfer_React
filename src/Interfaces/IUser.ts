@@ -4,4 +4,5 @@ export interface IUser {
     fullName: string;
     phone: string;
     image: string;
+    roles: string[];
 }
