@@ -19,7 +19,6 @@ const RegisterSchema = yup.object({
         .matches(phoneRegExp, 'Невірний формат')
         .required("Введіть номер телефону"),
 });
-
 const RegisterPage = () => {
     const { register } = useAuth();
     const navigate = useNavigate();
@@ -29,8 +28,23 @@ const RegisterPage = () => {
         try {
             await register(values);
             navigate("/");
-        } catch (error) {
-            setStatus(error);
+        }
+        catch (error: any) {
+            const responseData = error.response?.data;
+
+            if (responseData?.message) {
+                setStatus(responseData.message);
+            }
+            else if (responseData?.Message) {
+                setStatus(responseData.Message);
+            }
+            else if (Array.isArray(responseData)) {
+                const errorMessages = responseData.map((err: any) => err.description).join(', ');
+                setStatus(errorMessages);
+            }
+            else {
+                setStatus("Помилка реєстрації. Спробуйте пізніше.");
+            }
         } finally {
             setSubmitting(false);
         }

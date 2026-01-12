@@ -3,6 +3,7 @@ import { ThemeToggleButton } from "../common/ThemeToggleButton";
 import NotificationDropdown from "./NotificationDropdown";
 import UserDropdown from "./UserDropdown";
 import { Link } from "react-router";
+import {CartButton} from "../common/CartButton.tsx";
 
 // Define the interface for the props
 interface HeaderProps {
@@ -77,7 +78,18 @@ const Header: React.FC<HeaderProps> = ({ onClick, onToggle }) => {
               />
             </svg>
           </button>
-
+           <Link to="/admin/cart" className="lg:hidden">
+                <img
+                    className="dark:hidden"
+                    src="./images/logo/logo.svg"
+                    alt="Logo"
+                />
+                <img
+                    className="hidden dark:block"
+                    src="./images/logo/logo-dark.svg"
+                    alt="Logo"
+                />
+          </Link>
           <Link to="/" className="lg:hidden">
             <img
               className="dark:hidden"
@@ -151,6 +163,7 @@ const Header: React.FC<HeaderProps> = ({ onClick, onToggle }) => {
           } items-center justify-between w-full gap-4 px-5 py-4 lg:flex shadow-theme-md lg:justify-end lg:px-0 lg:shadow-none`}
         >
           <div className="flex items-center gap-2 2xsm:gap-3">
+            <CartButton/>
             {/* <!-- Dark Mode Toggler --> */}
             <ThemeToggleButton />
             {/* <!-- Dark Mode Toggler --> */}

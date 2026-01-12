@@ -18,7 +18,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const appDispatch = useAppDispatch();
 
-
     const loadUser = async () => {
         try {
             const token = localStorage.getItem("token");

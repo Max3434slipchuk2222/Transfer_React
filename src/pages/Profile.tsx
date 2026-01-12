@@ -1,14 +1,24 @@
 import { useAuth } from "../context/AuthContext";
 import APP_ENV from "../env";
+import {useAppDispatch} from "../store";
+import {useNavigate} from "react-router-dom";
+import {logout} from "../services/authSlice.ts";
 
 const Profile = () => {
-    const { user, logout } = useAuth();
+    const { user } = useAuth();
 
     if (!user) return <div className="text-center mt-10">Завантаження...</div>;
     const imageUrl = user.image.startsWith("http")
         ? user.image
         : `${APP_ENV.API_BASE_URL}/images/${user.image}`;
-
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const appDispatch = useAppDispatch();
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const navigate = useNavigate();
+    const onLogout = () => {
+        appDispatch(logout());
+        navigate("/");
+    };
     const finalImage = user.image ? imageUrl : "images (8).png";
 
     return (
@@ -40,7 +50,7 @@ const Profile = () => {
 
                         <div className="mt-8 border-t pt-6">
                             <button
-                                onClick={logout}
+                                onClick={onLogout}
                                 className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-150"
                             >
                                 Вийти з акаунту

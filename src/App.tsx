@@ -32,6 +32,12 @@ import CountryAdminPage from "./admin/pages/LocationPage/CountryAdmin.tsx"
 import CreateCountry from "./Modals/CreateCountry/CountryForm.tsx";
 import ForgotPassword from "./pages/ForgotPassword.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
+import TransportationPage from "./pages/Transportation.tsx";
+import TransportationAdminPage from "./admin/pages/OtherPage/TransportationAdmin.tsx"
+import CartPage from "./pages/Cart.tsx";
+import CartAdminPage from "./admin/pages/OtherPage/CartAdmin.tsx";
+
+
 
 const MainLayout = () => {
     return (
@@ -62,10 +68,14 @@ export default function App() {
                     <Route path="users/search" element={<SearchUsersPage/>}/>
                     <Route path="forgot-password" element={<ForgotPassword/>}/>
                     <Route path="reset-password" element={<ResetPassword/>}/>
+                    <Route path="transportation" element={<TransportationPage/>}/>
+                    <Route path="cart" element={<CartPage/>}/>
                 </Route>
                 <Route element={<AdminRoute />}>
                     <Route path={"/admin"} element={<AppLayout />}>
                         <Route index element={<HomeAdmin />} />
+                        <Route path="transportation" element={<TransportationAdminPage />}/>
+                        <Route path="cart" element={<CartAdminPage />}/>
                         <Route path="location">
                             <Route path="countries" element={<CountryAdminPage />} />
                             <Route path="cities" element={<CityAdminPage />} />

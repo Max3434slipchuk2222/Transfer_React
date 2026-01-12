@@ -14,7 +14,8 @@ import {
   PlugInIcon,
   TableIcon,
   UserCircleIcon,
-  MapIcon
+  MapIcon,
+  TransportIcon
 } from "../icons";
 import { useSidebar } from "../context/SidebarContext";
 import SidebarWidget from "./SidebarWidget";
@@ -40,6 +41,12 @@ const navItems: NavItem[] = [
            { name: "Countries", path: "/admin/location/countries", pro: false },
        ],
   },
+  {
+      icon: <TransportIcon />,
+      name: "Transportation",
+      path:"/admin/transportation",
+  },
+
   {
     icon: <CalenderIcon />,
     name: "Calendar",

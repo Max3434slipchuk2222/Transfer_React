@@ -20,7 +20,19 @@ const ForgotPassword = () => {
             await forgotPasswordRequest(values);
             setIsSent(true);
         } catch (error: any) {
-            setServerError(error.response?.data?.Errors?.Email || "Щось пішло не так");
+            const data = error.response?.data;
+
+            if (data) {
+                if (data.Errors && data.Errors.Email) {
+                    setServerError(data.Errors.Email);
+                } else if (data.Message || data.message) {
+                    setServerError(data.Message || data.message);
+                } else {
+                    setServerError("Не вдалося знайти користувача або помилка сервера.");
+                }
+            }else {
+                setServerError("Помилка з'єднання.");
+            }
         } finally {
             setSubmitting(false);
         }

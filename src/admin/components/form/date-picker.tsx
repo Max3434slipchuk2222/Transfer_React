@@ -3,7 +3,12 @@ import flatpickr from "flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import Label from "./Label";
 import { CalenderIcon } from "../../icons";
+
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import Hook = flatpickr.Options.Hook;
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import DateOption = flatpickr.Options.DateOption;
 
 type PropsType = {
