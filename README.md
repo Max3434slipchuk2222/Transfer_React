@@ -1,73 +1,63 @@
-# React + TypeScript + Vite
+# Transfer_React — Transfer Booking Web Client & Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page web application and admin panel for the Transfer booking platform, powered by the [WebApiTransfer](https://github.com/Max3434slipchuk2222/WebApiTransfer) backend API.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Core:** React 19, TypeScript 5.9, Vite 7
+- **State & Data Fetching:** Redux Toolkit (`react-redux`), TanStack Query, Axios
+- **Routing & Forms:** React Router v7, React Hook Form + Yup, Formik
+- **Styling & UI:** Tailwind CSS v4, Lucide React
+- **Integrations & Widgets:** `@react-oauth/google`, `jwt-decode`, ApexCharts, FullCalendar, TinyMCE, React DnD, React Dropzone, Swiper, Flatpickr
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Authentication:** Login, registration, Google OAuth, forgot/reset password flows, and user profile management
+- **Customer Flow:** Home page, cities listing, transportations catalog, shopping cart, and user search
+- **Admin Panel (`src/admin/`):** Dedicated admin layout, dashboard charts and widgets, calendar, rich text editing, and management views
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/
+├── pages/        # Home, City, Transportation, Cart, Login, Register, Profile, ForgotPassword, ResetPassword, SearchUsers
+├── admin/        # Admin layout, pages, components, hooks, context, and icons
+├── components/   # Reusable UI components
+├── Modals/       # Modal dialogs
+├── services/     # API service modules and auth slice
+├── store/        # Redux Toolkit store configuration
+├── router/       # Application routes
+├── context/      # React contexts
+└── Interfaces/   # TypeScript models and interfaces
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) 20+
+- Running instance of [WebApiTransfer](https://github.com/Max3434slipchuk2222/WebApiTransfer)
+
+### Environment Variables
+
+Create a local `.env` file (and avoid committing real API keys):
+
+```env
+VITE_API_BASE_URL=http://localhost:8080
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+VITE_TINYMCE_API_KEY=your_tinymce_api_key
 ```
+
+### Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+### Available Scripts
+
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Type-check and build for production
+- `npm run lint` — Run ESLint checks
+- `npm run preview` — Preview the production build locally
